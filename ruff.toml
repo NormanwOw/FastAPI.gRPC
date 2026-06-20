@@ -1,0 +1,17 @@
+line-length = 100
+[lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "T20",
+]
+
+ignore = [
+    "T201"
+]
+
+exclude = ["__init__.py", "shared/protobuff"]
+
+[format]
+quote-style = "single"

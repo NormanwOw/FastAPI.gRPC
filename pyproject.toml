@@ -1,0 +1,39 @@
+[project]
+name = "fastapi-grpc"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.136.1",
+    "grpcio>=1.80.0",
+    "grpcio-tools>=1.80.0",
+    "mypy>=2.0.0",
+    "mypy-protobuf>=5.1.0",
+    "pre-commit>=4.6.0",
+    "pydantic-settings>=2.14.1",
+    "ruff>=0.15.12",
+    "types-grpcio>=1.0.0.20260614",
+    "uvicorn>=0.46.0",
+]
+
+[tool.mypy]
+strict = true
+exclude = "shared/protobuff/"
+
+ignore_missing_imports = true
+namespace_packages = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["shared.protobuff.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["grpc.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "order_service.src.infrastructure.clients.grpc_client",
+    "user_service.server",
+]
+disable_error_code = ["no-untyped-call"]
